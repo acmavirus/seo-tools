@@ -3,6 +3,7 @@ import Dashboard from './pages/Dashboard'
 import AuditDetail from './pages/AuditDetail'
 import NewAudit from './pages/NewAudit'
 import Layout from './components/Layout'
+import './lib/axios' // Initialize axios
 
 export default function App() {
   return (

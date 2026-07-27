@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Technical SEO Checker",
+  "description": "Create Technical SEO Checker",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Technical SEO Checker.\n\nRequirements:\n- Create new checker TechnicalChecker in src/checkers/technical.checker.ts\n- Check robots.txt existence and format\n- Check sitemap.xml existence and verify URLs match crawled pages\n- Detect redirect chains (301/302 loops)\n- Check for orphan pages (in sitemap but no internal links)\n- Validate HTTP status codes (404, 5xx)\n- Check WWW vs non-WWW consistency\n- Rule IDs: technical:missing-robots, technical:missing-sitemap, technical:redirect-chain, technical:orphan-page, technical:broken-link, technical:www-inconsistency\n\nThe checker should receive CrawledPage[] and site context, return AuditIssue[].\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

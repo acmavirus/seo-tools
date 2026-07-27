@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Audit Scheduling",
+  "description": "Add recurring audit scheduling",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Audit Scheduling feature.\n\nRequirements:\n- Add recurring audit support\n- Add schedule model with fields: id, audit_run_id, frequency (daily/weekly/monthly), last_run, next_run\n- Create scheduled job using BullMQ or node-cron\n- Auto-start audit on scheduled time\n- Update audit metadata with \"scheduled: true\"\n- Allow users to configure schedule when creating audit\n- Add schedule management UI\n- Handle timezone correctly\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

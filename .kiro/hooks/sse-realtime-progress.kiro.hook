@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "name": "SSE Real-time Audit Progress",
+  "description": "Implement Server-Sent Events for real-time audit progress updates",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for SSE real-time progress feature. \n\nRequirements:\n- Create SSE endpoint `/api/audits/:id/progress` that streams progress updates\n- Progress events: `crawl_started`, `page_crawled`, `analysis_started`, `issues_found`, `audit_completed`\n- Each event should include: `type`, `message`, `progress` (percentage), `current` (current step), `total` (total steps)\n- Client-side: Create SSE connection in AuditDetail.tsx to display real-time progress\n- Show progress bar with percentage and current step\n- Handle reconnection on connection loss\n- Keep existing polling as fallback for older browsers\n\nThe SSE endpoint should work with the existing AuditExecutorService and send progress updates during crawl and analysis phases.\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  },
+  "workspaceFolderName": "seo-tools",
+  "shortName": "sse-realtime-progress"
+}

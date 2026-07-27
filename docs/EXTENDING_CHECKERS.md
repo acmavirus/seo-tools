@@ -355,17 +355,26 @@ describe('MyCustomChecker', () => {
 ### On-Page (✅ Done)
 - Meta Title, Meta Description, H1, Headings, Alt Text, Canonical
 
-### Technical (Next)
-- Status codes, Robots.txt, Sitemap, Duplicate detection, Broken links, WWW redirect
+### Technical (✅ Done)
+- Status codes, empty responses, redirect responses, broken internal links
 
-### Internal Linking
-- Click depth, Orphan pages, Link distribution
+### Internal Linking (✅ Done)
+- Click depth, orphan pages, link distribution analysis
 
-### Content Quality
-- Word count, Keyword density, TF-IDF analysis
+### Content Quality (✅ Done)
+- Word count, keyword density, vocabulary diversity, repetitive phrases
 
-### Performance
-- Core Web Vitals, Page size, Image optimization
+### Performance (✅ Done)
+- HTML payload size, request count, image dimensions, lazy loading
+
+### Report Export (✅ Done)
+- JSON export, CSV issue export, CSV summary export
+
+### Audit Comparison (✅ Done)
+- Run-to-run regression tracking, new vs resolved issues, score trend history
+
+### Production Hardening (✅ Done)
+- Health checks, structured logging, queue/worker split for large sites
 
 ---
 

@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Export Reports Feature",
+  "description": "Create export reports feature (PDF/CSV/Excel)",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Export Reports feature.\n\nRequirements:\n- Create export endpoint `/api/audits/:id/export?format=pdf|csv|excel`\n- PDF: Complete audit report with summary, issue breakdown, and details (using pdfmake or similar)\n- CSV: Tabular data with columns: URL, Rule ID, Severity, Message, Data\n- Excel: Multiple sheets - Summary, Issues, Pages\n- Add export button in AuditDetail.tsx\n- PDF download should be styled professionally with logo area, header, footer\n- CSV should be properly escaped for Excel\n- All formats should include audit metadata (site URL, started/completed time, total issues)\n\nImplementation considerations:\n- Use server-side rendering for PDF\n- Stream large CSV/Excel files to avoid memory issues\n- Add proper content-disposition headers for downloads\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

@@ -4,10 +4,20 @@
 
 export * from './types';
 export { OnPageChecker } from './checkers/on-page.checker';
+export { TechnicalChecker } from './checkers/technical.checker';
+export { InternalLinkingChecker } from './checkers/internal-linking.checker';
+export { ContentQualityChecker } from './checkers/content-quality.checker';
+export { PerformanceChecker } from './checkers/performance.checker';
 export { AuditService } from './services/audit.service';
+export { AuditQueueService } from './queue/audit-queue.service';
+export { AuditWorker } from './workers/audit.worker';
 
 // Example usage
 import { OnPageChecker } from './checkers/on-page.checker';
+import { TechnicalChecker } from './checkers/technical.checker';
+import { InternalLinkingChecker } from './checkers/internal-linking.checker';
+import { ContentQualityChecker } from './checkers/content-quality.checker';
+import { PerformanceChecker } from './checkers/performance.checker';
 import { AuditService } from './services/audit.service';
 import { CrawledPage, SiteContext } from './types';
 
@@ -46,8 +56,16 @@ async function main() {
 
   const auditService = new AuditService();
   const onPageChecker = new OnPageChecker();
+  const technicalChecker = new TechnicalChecker();
+  const internalLinkingChecker = new InternalLinkingChecker();
+  const contentQualityChecker = new ContentQualityChecker();
+  const performanceChecker = new PerformanceChecker();
 
   auditService.registerChecker(onPageChecker);
+  auditService.registerChecker(technicalChecker);
+  auditService.registerChecker(internalLinkingChecker);
+  auditService.registerChecker(contentQualityChecker);
+  auditService.registerChecker(performanceChecker);
 
   const result = await auditService.audit(siteContext);
 

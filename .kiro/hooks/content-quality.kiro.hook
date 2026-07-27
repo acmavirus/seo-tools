@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Content Quality Checker",
+  "description": "Create Content Quality Checker with word count and TF-IDF",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Content Quality Checker.\n\nRequirements:\n- Create ContentQualityChecker in src/checkers/content-quality.checker.ts\n- Check word count (detect thin content < 300 words)\n- Calculate keyword density for main keywords\n- Implement basic TF-IDF analysis (for English - can be enhanced later)\n- Detect duplicate content (hash-based or similarity)\n- Check vocabulary diversity\n- Rule IDs: content-quality:thin-content, content-quality:duplicate-content, content-quality:low-vocabulary\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Admin Dashboard",
+  "description": "Create admin dashboard",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Admin Dashboard feature.\n\nRequirements:\n- Create admin dashboard at /admin\n- Features:\n  - System statistics (total audits, crawled pages, issues)\n  - Queue status (pending, active, completed jobs)\n  - Database connection status\n  - Memory usage monitoring\n  - Active users count\n  - Error logs (last 50 errors)\n- Admin-only routes (protect with auth)\n- Add admin navigation link (only for admins)\n- Add export all data endpoint\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Monitoring & Logging",
+  "description": "Add Winston/Pino logging",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Monitoring & Logging feature.\n\nRequirements:\n- Integrate Pino logger (structured logging)\n- Add request/response logging with correlation ID\n- Add error logging with stack traces\n- Add database query logging (slow query detection)\n- Add health check endpoint improvements:\n  - GET /health/live (basic liveness)\n  - GET /health/ready (database, redis, queue check)\n  - GET /health/startup (for Docker healthcheck)\n- Add metrics endpoint /metrics (Prometheus format)\n- Log levels: trace, debug, info, warn, error, fatal\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

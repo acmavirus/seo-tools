@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Audit Comparison",
+  "description": "Add Audit Comparison feature",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Audit Comparison feature.\n\nRequirements:\n- Create comparison endpoint /api/audits/:id/compare/:otherId\n- Compare two audits of the same domain\n- Show resolved issues (were error/warning, now fixed)\n- Show new issues (now error/warning, wasn't before)\n- Show unchanged issues\n- Calculate SEO score changes\n- Return diff in structured format\n- Add comparison UI in AuditDetail to select another audit for comparison\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

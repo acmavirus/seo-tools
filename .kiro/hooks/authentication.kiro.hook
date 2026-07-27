@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Authentication",
+  "description": "Add Authentication with JWT",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Authentication feature.\n\nRequirements:\n- Add JWT authentication to all API routes\n- Create AuthModel for user management\n- Endpoints:\n  - POST /api/auth/register (create user)\n  - POST /api/auth/login (generate JWT)\n  - POST /api/auth/logout (invalidate token)\n  - GET /api/auth/me (get current user)\n- Add authentication middleware\n- Protect POST /api/audits (only authenticated users)\n- Add rate limiting per user\n- Support refresh tokens for longer sessions\n- Store JWT in HttpOnly cookie\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

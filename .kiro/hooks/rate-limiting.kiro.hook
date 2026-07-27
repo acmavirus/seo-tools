@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Rate Limiting & Retry",
+  "description": "Add rate limiting and retry mechanism",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Rate Limiting & Retry mechanism.\n\nRequirements:\n- Add delay between requests (Politeness policy - configurable, default 100ms)\n- Implement User-Agent rotation (multiple user agents in rotation)\n- Add retry with exponential backoff for:\n  - 429 Too Many Requests\n  - 5xx Server errors\n  - Connection timeouts\n- Maximum retry attempts (configurable, default 3)\n- Retry delay: 1s, 2s, 4s (exponential backoff)\n- Log rate limiting events for debugging\n- Support concurrent jobs with configurable limit (CRAWLER_PARALLEL_JOBS from .env)\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

@@ -45,6 +45,51 @@ Analyzes individual page SEO factors:
   - ℹ️ Missing canonical
   - ℹ️ Canonical points to different URL
 
+### Technical Checker (✅ Complete)
+
+Analyzes crawl and HTTP health signals:
+
+- ❌ 404 Not Found
+- ❌ 5xx server errors
+- ⚠️ Redirect responses
+- ❌ Empty HTML responses
+- ⚠️ Empty body content on HTML pages
+- ⚠️ Broken internal links
+
+### Internal Linking Checker (✅ Complete)
+
+Analyzes site structure and crawl depth:
+
+- ⚠️ Orphan pages
+- ℹ️ Pages that are too deep from the homepage
+
+### Content Quality Checker (✅ Complete)
+
+Analyzes content strength and repetition:
+
+- ⚠️ Thin content
+- ⚠️ Keyword stuffing
+- ℹ️ Low vocabulary diversity
+- ℹ️ Repetitive phrases
+
+### Performance Checker (✅ Complete)
+
+Analyzes performance-oriented crawl signals available from HTML:
+
+- ℹ️ Large HTML payloads
+- ℹ️ High request count
+- ℹ️ Missing image dimensions
+- ℹ️ Missing lazy loading
+- ⚠️ Oversized image sources
+
+### Report Export (✅ Complete)
+
+Exports audit data directly from the API and UI:
+
+- JSON full report download
+- CSV issue export
+- CSV summary export
+
 ## 🏗️ Architecture
 
 ```
@@ -53,6 +98,9 @@ src/
 │   └── index.ts              # Core interfaces (AuditIssue, Checker, CrawledPage, SiteContext)
 ├── checkers/
 │   ├── on-page.checker.ts    # On-page SEO checks
+│   ├── technical.checker.ts  # Technical SEO checks
+│   ├── internal-linking.checker.ts
+│   ├── content-quality.checker.ts
 │   └── on-page.checker.spec.ts
 ├── services/
 │   ├── audit.service.ts      # Orchestrates all checkers
@@ -173,31 +221,24 @@ npm run build
 
 ## 📋 Roadmap
 
-### Next Checkers (In Order of Priority)
+### Completed Phases
 
-1. **Technical Checker**
-   - Status codes (404, 500, redirect chains)
-   - Robots.txt validation
-   - Sitemap.xml validation
-   - Duplicate content detection (hash-based)
-   - Broken links (internal + external)
-   - WWW vs non-WWW consistency
+1. **Audit Comparison**
+   - Run-to-run regression tracking
+   - New vs resolved issues
+   - Score trend history
 
-2. **Internal Linking Checker**
-   - Click depth from homepage (BFS algorithm)
-   - Orphan pages detection
-   - Link distribution analysis
+2. **Production Hardening**
+   - Health checks
+   - Structured logging
+   - Queue/worker split for large sites
 
-3. **Content Quality Checker**
-   - Word count (thin content detection)
-   - Keyword density
-   - TF-IDF analysis (English)
-   - Vocabulary diversity
+3. **Execution Model**
+   - Queue-backed audit creation
+   - Dedicated worker process
+   - `202 Accepted` API responses
 
-4. **Performance Checker**
-   - Core Web Vitals (LCP, CLS, INP)
-   - Page size & request count
-   - Image optimization
+All core phases are now implemented in the repository.
 
 ## 🛠️ Integration with Crawler
 

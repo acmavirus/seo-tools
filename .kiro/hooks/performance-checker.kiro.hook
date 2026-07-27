@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Performance Checker",
+  "description": "Create Performance Checker",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Performance Checker.\n\nRequirements:\n- Create PerformanceChecker in src/checkers/performance.checker.ts\n- Check page size (recommend < 2MB)\n- Count HTTP requests (recommend < 50)\n- Check for images without optimization\n- Integrate Google PageSpeed Insights API for Core Web Vitals (LCP, CLS, INP)\n- Check for unused CSS/JS\n- Rule IDs: performance:large-page-size, performance:many-requests, performance:unoptimized-images, performance:unused-css, performance:slow-core-web-vitals\n\nNote: PageSpeed API requires API key, add to .env as PAGESPEED_API_KEY\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

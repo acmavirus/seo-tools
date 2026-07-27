@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Hybrid Crawler",
+  "description": "Add JavaScript rendering support",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Hybrid Crawler feature.\n\nRequirements:\n- Support both Axios/Cheerio (fast, static) and Playwright (slow, dynamic)\n- Auto-detect SPA by checking for JavaScript-heavy pages:\n  - If HTML < 1KB, fallback to Playwright\n  - If no content found in first 500 chars, fallback\n  - Or detect by meta generator tag\n- Playwright fallback should be used for React/Vue/Angular sites\n- Configurable via CRAWLER_MODE (static|dynamic|auto)\n- Use browser pool for Playwright to avoid overhead\n- Limit Playwright pages to avoid performance issues (default: 20% of maxPages)\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

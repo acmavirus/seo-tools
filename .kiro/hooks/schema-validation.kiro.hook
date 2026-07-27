@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Schema.org Validation",
+  "description": "Add Schema.org JSON-LD validation",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for Schema.org Validation feature.\n\nRequirements:\n- Create StructuredDataChecker in src/checkers/structured-data.checker.ts\n- Parse and validate JSON-LD schema.org markup\n- Check for valid schema types (Organization, Product, Article, etc.)\n- Validate required properties for each schema type\n- Check for conflicts (multiple Organization schemas)\n- Report syntax errors in JSON-LD\n- Rule IDs: structured-data:invalid-json, structured-data:missing-required, structured-data:conflicting-schemas\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}

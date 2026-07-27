@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "BullMQ Queue System",
+  "description": "Implement BullMQ queue for async crawling",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a spec file for BullMQ Queue System integration.\n\nRequirements:\n- Integrate BullMQ + Redis for audit job queue\n- When POST /api/audits, create job in queue instead of running inline\n- Return 202 Accepted with auditId\n- Create separate worker process for crawl + analyze\n- Handle job progress, success, and failure events\n- Implement retry with exponential backoff for failed jobs\n- Update AuditModel status based on queue events (pending → running → completed/failed)\n- Keep existing async/await as fallback for small sites\n- Add rate limiting to crawler (delay between requests)\n\nThe queue should use Redis connection from existing Redis container.\n\nPlease create the spec file following the PROJECT_STANDARDS.md guidelines."
+  }
+}
